@@ -14,12 +14,31 @@ barbearia organiza a agenda do dia e reduz conflitos de horário e faltas.
 - Cadastro de serviços, barbeiros e horários de trabalho (Admin)
 - Escolha de serviço, barbeiro e data, mostrando só horários livres
 - Confirmar, cancelar e remarcar agendamentos (até 2h antes)
-- Agenda do dia do barbeiro com status colorido (Confirmado, Concluído, Cancelado)
+- Agenda do dia do barbeiro com status colorido (Confirmado, Concluído, Cancelado),
+  com troca de data e botões Concluir e Marcar falta
+- Painel do administrador com o resumo do dia (atendimentos, concluídos, cancelados)
+  e a Agenda geral de todos os barbeiros
+
+## Regras de negócio principais
+- Sem conflito de horário para o mesmo barbeiro (RN01)
+- O serviço inteiro precisa caber no expediente (RN02 e RN03)
+- Antecedência mínima de 1 hora para agendar (RN04)
+- Cancelar ou remarcar só até 2 horas antes; cancelar libera o horário (RN06 e RN08)
+- Atendimento cancelado não pode ser concluído (RN07)
+- Agendar até 30 dias à frente, com no máximo 3 agendamentos ativos por cliente (RN11 e RN12)
+- Bloqueio de 15 minutos após 5 tentativas de login erradas (RN13)
 
 ## Tecnologias
 Python 3 · Flask · Flask-SQLAlchemy · Flask-Login · Flask-WTF · PyMySQL ·
 MySQL/MariaDB · HTML5 + Jinja2 · Bootstrap 5 · JavaScript (Fetch API) · pytest ·
 Git/GitHub · Miro (planejamento) · AlwaysData (publicação)
+
+## Perfis e telas
+| Perfil | Telas |
+|---|---|
+| Cliente | T01 Login, T02 Cadastro, T03 Início, T04 Serviço e barbeiro, T05 Data e horário, T06 Confirmação, T07 Meus agendamentos |
+| Barbeiro | T01 Login, T08 Agenda do dia |
+| Admin | T01 Login, T10 Painel, T09 Serviços, T11 Barbeiros e horários, T08 Agenda geral |
 
 ## Como rodar no seu computador
 1. Crie e ative um ambiente virtual:

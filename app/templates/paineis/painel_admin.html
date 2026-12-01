@@ -1,25 +1,37 @@
 {% extends "base.html" %}
 {% block titulo %}T10 Painel do administrador - CorteCerto{% endblock %}
 {% block conteudo %}
-  <h1 class="h4 mb-3">T10 Painel do administrador</h1>
-  <div class="row g-3">
-    <div class="col-md-6 col-lg-4">
-      <div class="card h-100">
-        <div class="card-body">
-          <h2 class="h6">Serviços (T09)</h2>
-          <p class="text-muted small">Cadastre corte, barba e outros serviços, com duração e preço.</p>
-          <a class="btn btn-dark btn-sm" href="{{ url_for('servicos.lista') }}">Abrir</a>
-        </div>
+<div class="row justify-content-center">
+  <div class="col-md-9 col-lg-7">
+    <h1 class="h4 mb-3">T10 Painel do administrador</h1>
+
+    <h2 class="h6">Resumo de hoje</h2>
+    <div class="row g-3 mb-4 text-center">
+      <div class="col-4">
+        <div class="card border-primary"><div class="card-body py-3">
+          <div class="display-6 text-primary" id="resumo-total">{{ resumo.total }}</div>
+          <div class="small text-muted">Atendimentos</div>
+        </div></div>
+      </div>
+      <div class="col-4">
+        <div class="card border-success"><div class="card-body py-3">
+          <div class="display-6 text-success" id="resumo-concluidos">{{ resumo.concluidos }}</div>
+          <div class="small text-muted">Concluídos</div>
+        </div></div>
+      </div>
+      <div class="col-4">
+        <div class="card border-danger"><div class="card-body py-3">
+          <div class="display-6 text-danger" id="resumo-cancelados">{{ resumo.cancelados }}</div>
+          <div class="small text-muted">Cancelados</div>
+        </div></div>
       </div>
     </div>
-    <div class="col-md-6 col-lg-4">
-      <div class="card h-100">
-        <div class="card-body">
-          <h2 class="h6">Barbeiros (T11)</h2>
-          <p class="text-muted small">Cadastre barbeiros e defina os horários de trabalho de cada um.</p>
-          <a class="btn btn-dark btn-sm" href="{{ url_for('barbeiros.lista') }}">Abrir</a>
-        </div>
-      </div>
+
+    <div class="d-grid gap-2">
+      <a class="btn btn-outline-dark" href="{{ url_for('servicos.lista') }}">Serviços</a>
+      <a class="btn btn-outline-dark" href="{{ url_for('barbeiros.lista') }}">Barbeiros</a>
+      <a class="btn btn-outline-dark" href="{{ url_for('agenda_dia.geral') }}">Agenda geral</a>
     </div>
   </div>
+</div>
 {% endblock %}

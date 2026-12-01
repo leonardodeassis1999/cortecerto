@@ -10,7 +10,7 @@ from app.models import TIPO_ADMIN, TIPO_BARBEIRO, TIPO_CLIENTE
 # Para onde cada perfil vai depois de entrar
 ROTA_INICIAL = {
     TIPO_CLIENTE: "paineis.inicio_cliente",    # T03
-    TIPO_BARBEIRO: "paineis.agenda_barbeiro",  # T08
+    TIPO_BARBEIRO: "agenda_dia.minha",         # T08
     TIPO_ADMIN: "paineis.painel_admin",        # T10
 }
 

@@ -17,6 +17,9 @@
           {% if current_user.tipo == 'admin' %}
             <a class="nav-link text-light me-3" href="{{ url_for('servicos.lista') }}">Serviços</a>
             <a class="nav-link text-light me-3" href="{{ url_for('barbeiros.lista') }}">Barbeiros</a>
+            <a class="nav-link text-light me-3" href="{{ url_for('agenda_dia.geral') }}">Agenda geral</a>
+          {% elif current_user.tipo == 'barbeiro' %}
+            <a class="nav-link text-light me-3" href="{{ url_for('agenda_dia.minha') }}">Agenda do dia</a>
           {% elif current_user.tipo == 'cliente' %}
             <a class="nav-link text-light me-3" href="{{ url_for('agendar.escolher') }}">Agendar</a>
             <a class="nav-link text-light me-3" href="{{ url_for('agendamentos.lista') }}">Meus agendamentos</a>
